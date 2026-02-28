@@ -14,9 +14,20 @@ uvicorn app.main:app --reload
 `GET /health`
 
 ## Auth endpoints
-- `POST /auth/register` body: `{ "email": "...", "password": "..." }`
 - `POST /auth/login` body: `{ "email": "...", "password": "..." }`
-- `GET /auth/me` requires `Authorization: Bearer <token>`
+
+## Users endpoints
+- `POST /users` body: `{ "email": "...", "password": "..." }`
+- `GET /users/me` requires `Authorization: Bearer <token>`
+
+## Sessions endpoints
+- `POST /sessions` create interview session
+- `GET /sessions` list sessions
+- `GET /sessions/{id}` session detail
+- `POST /sessions/{id}/messages` add message
+- `POST /sessions/{id}/advance` advance stage
+- `POST /sessions/{id}/complete` complete session + report
+- `GET /sessions/{id}/report` fetch report
 
 ## Config
 Env vars (optional):
