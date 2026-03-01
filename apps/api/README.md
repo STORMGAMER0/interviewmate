@@ -29,6 +29,15 @@ uvicorn app.main:app --reload
 - `POST /sessions/{id}/complete` complete session + report
 - `GET /sessions/{id}/report` fetch report
 
+## Schema layout
+Schemas are organized one file per entity:
+- `app/schemas/auth.py`
+- `app/schemas/user.py`
+- `app/schemas/session.py`
+- `app/schemas/message.py`
+- `app/schemas/report.py`
+- `app/schemas/enums.py`
+
 ## Config
 Env vars (optional):
 - `IM_SECRET_KEY` (default: `change-me`)

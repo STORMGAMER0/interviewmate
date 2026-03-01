@@ -1,9 +1,16 @@
 from datetime import datetime
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from .enums import Difficulty, InteractionMode, SessionStatus
-from .message_response import MessageOut
+from .message import MessageOut
+
+
+class SessionCreate(BaseModel):
+    topic: str = Field(min_length=1, max_length=100)
+    difficulty: Difficulty
+    interaction_mode: InteractionMode
+    timer_minutes: int | None = Field(default=None, ge=1, le=240)
 
 
 class SessionSummary(BaseModel):
