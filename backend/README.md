@@ -44,6 +44,8 @@ Env vars (optional):
 - `IM_SECRET_KEY` (default: `change-me`)
 - `IM_ACCESS_TOKEN_EXPIRE_MINUTES` (default: `1440`)
 - `IM_DATABASE_URL` (default: `postgresql+psycopg://postgres:postgres@localhost:5432/interviewmate`)
+- `IM_GROQ_API_KEY` (enable live interviewer replies via Groq)
+- `IM_GROQ_MODEL` (default: `llama-3.3-70b-versatile`)
 
 ## Migrations (Alembic)
 Initialize DB:
