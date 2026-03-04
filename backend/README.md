@@ -25,6 +25,7 @@ uvicorn app.main:app --reload
 - `GET /sessions` list sessions
 - `GET /sessions/{id}` session detail
 - `POST /sessions/{id}/messages` add message
+- `POST /sessions/{id}/reply` generate assistant reply (stub)
 - `POST /sessions/{id}/advance` advance stage
 - `POST /sessions/{id}/complete` complete session + report
 - `GET /sessions/{id}/report` fetch report
