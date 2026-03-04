@@ -12,8 +12,8 @@ Scaffolded from PRD on 2026-02-27.
 - LLM: Llama (via Groq)
 
 ## Repo Layout
-- `apps/api/` FastAPI backend
-- `apps/web/` React frontend
+- `backend/` FastAPI backend
+- `frontend/` React frontend
 - `packages/shared/` shared types and utilities
 - `docs/` product and planning notes
 

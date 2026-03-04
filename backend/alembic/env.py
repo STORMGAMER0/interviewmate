@@ -15,7 +15,7 @@ try:
 except Exception:
     pass
 
-# Ensure app module import works when running from apps/api
+# Ensure app module import works when running from backend
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from app.core.config import settings  # noqa: E402

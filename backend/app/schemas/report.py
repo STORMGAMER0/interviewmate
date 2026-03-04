@@ -9,7 +9,7 @@ class ReportOut(BaseModel):
     summary: str
     strengths: list[str]
     improvements: list[str]
-    scores: dict
+    scores: dict[str, int]
     created_at: datetime
 
     model_config = {"from_attributes": True}
