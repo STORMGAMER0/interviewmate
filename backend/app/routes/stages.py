@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
@@ -28,7 +28,7 @@ def advance_stage(
     if current_stage.stage_index >= len(STAGES):
         raise HTTPException(status_code=400, detail="Already at final stage")
 
-    current_stage.completed_at = datetime.utcnow()
+    current_stage.completed_at = datetime.now(timezone.utc)
     next_index = current_stage.stage_index + 1
     next_stage = InterviewStage(
         session_id=session.id,
@@ -39,3 +39,4 @@ def advance_stage(
     db.commit()
     db.refresh(next_stage)
     return next_stage
+

@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
@@ -24,7 +24,7 @@ def complete_session(
         raise HTTPException(status_code=400, detail="Session already completed")
 
     session.status = "completed"
-    session.completed_at = datetime.utcnow()
+    session.completed_at = datetime.now(timezone.utc)
     session.overall_score = session.overall_score or 0
 
     report = FeedbackReport(
@@ -50,3 +50,4 @@ def get_report(
     if not session.report:
         raise HTTPException(status_code=404, detail="Report not found")
     return session.report
+
